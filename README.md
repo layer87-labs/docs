@@ -27,3 +27,7 @@ Deployment is handled automatically via GitHub Actions on every push to `main`.
 The site is published to GitHub Pages with the custom domain `labs.layer87.de`.
 
 To trigger a manual deploy, run the `deploy` workflow in the Actions tab.
+
+## Analytics
+
+The site can load a privacy-friendly analytics script. It is configured at build time through the repository variables `ANALYTICS_SCRIPT_URL` and `ANALYTICS_DOMAIN` (set with `gh variable set`). Without `ANALYTICS_SCRIPT_URL` no analytics script is added.

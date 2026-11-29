@@ -23,8 +23,8 @@ Without `--all`, only the current user's escalations are shown.
 
 ```
 REQUESTER               ROLE            SCOPE              EXPIRES AT            REMAINING
-eike@layer87.de         cluster-admin   cluster            2026-05-24T16:00:00Z  55m0s
-eike@layer87.de         editor          ns/tenant-acme     2026-05-24T15:30:00Z  25m0s
+user@example.com        cluster-admin   cluster            2026-05-24T16:00:00Z  55m0s
+user@example.com        editor          ns/tenant-acme     2026-05-24T15:30:00Z  25m0s
 ```
 
 | Column | Description |

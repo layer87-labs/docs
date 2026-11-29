@@ -45,13 +45,17 @@ const config: Config = {
     locales: ['en'],
   },
 
-  scripts: [
-    {
-      src: 'https://analytics.mgt.layer87.de/js/script.js',
-      defer: true,
-      'data-domain': 'labs.layer87.de',
-    },
-  ],
+  // Optional privacy-friendly analytics. Both values are build-time settings
+  // (repository variables in CI); without them no analytics script is added.
+  scripts: process.env.ANALYTICS_SCRIPT_URL
+    ? [
+        {
+          src: process.env.ANALYTICS_SCRIPT_URL,
+          defer: true,
+          'data-domain': process.env.ANALYTICS_DOMAIN ?? 'docs.example.com',
+        },
+      ]
+    : [],
 
   themes: ['@docusaurus/theme-mermaid'],
   markdown: {

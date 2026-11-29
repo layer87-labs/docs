@@ -373,18 +373,19 @@ See [Access Gate](../features/access-gate.md) for full documentation.
 
 ---
 
-## `arconGate` — Path-scoped access gate
+## `pathGate` — Path-scoped access gate
 
-Protects only `/arcon/*`. All other pages remain public.
+Protects only the configured `pathPrefix`. All other pages remain public.
 
 ```yaml
-arconGate:
+pathGate:
   enabled: true
-  contentDir: "arcon"
-  cookieSecret: "${ARCON_GATE_SECRET}"
-  cookieName: "arcon_session"
+  pathPrefix: "/members"
+  contentDir: "members"
+  cookieSecret: "${PATH_GATE_SECRET}"
+  cookieName: "path_gate_session"
   cookieMaxAge: 8h
-  title: "My Product – Access"
+  title: "Members area"
   codes:
     - code: "cedar-frost-9"
       label: "Demo prospect"
@@ -392,10 +393,11 @@ arconGate:
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
-| `enabled` | bool | `false` | Enable the arcon gate. |
-| `contentDir` | string | — | **Required when enabled.** Directory served at `/arcon/*`. |
+| `enabled` | bool | `false` | Enable the path gate. |
+| `pathPrefix` | string | — | **Required when enabled or `contentDir` is set.** Protected URL prefix, e.g. `/members`. Starts with `/`, no trailing slash, not a built-in route or page slug. |
+| `contentDir` | string | — | **Required when enabled.** Directory served beneath `pathPrefix`. |
 | `cookieSecret` | string | — | **Required when enabled.** HMAC-SHA256 signing key. |
-| `cookieName` | string | `arcon_session` | Session cookie name. |
+| `cookieName` | string | `path_gate_session` | Session cookie name. |
 | `cookieMaxAge` | duration | `8h` | Session cookie lifetime. |
 | `title` | string | `<site.name> – Access` | Gate page browser title. |
 | `codes` | []GateCode | — | **Required when enabled.** List of valid access codes. |

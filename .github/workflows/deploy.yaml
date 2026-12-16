@@ -117,5 +117,5 @@ jobs:
           path: |
             playwright-report/
             test-results/
-          retention-days: 3
+          retention-days: 1
           if-no-files-found: ignore
